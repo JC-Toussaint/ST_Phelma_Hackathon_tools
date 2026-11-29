@@ -1,0 +1,26 @@
+{
+  "nom": "Gestes sans contact",
+  "classes": ["gauche", "droite", "haut", "bas", "pousser"],
+  "longueur": 128,
+  "affichage": {"type": "trajectoire", "taille": 8, "axes": ["x", "y", "distance", "surface"], "instants": 32, "ordre": "entrelace"},
+  "valeur_max": 100,
+  "par_passe": 30,
+  "bauds": 115200,
+  "dossier": "../donnees/gestes",
+  "attente": "",
+  "conseil": {
+    "gauche": "balayage de la droite vers la gauche, à 10–30 cm : la main entre dans le champ, le traverse et ressort. Varier la vitesse, la hauteur, la position et la main.",
+    "droite": "balayage de la gauche vers la droite : la main entre, traverse le champ et ressort.",
+    "haut": "balayage dans l'autre direction (vers le haut de la carte) : la main entre, traverse le champ et ressort.",
+    "bas": "balayage vers le bas de la carte : la main entre, traverse le champ et ressort.",
+    "pousser": "la main arrive au-dessus du capteur, descend vers lui puis remonte et ressort, sans se déplacer sur le côté."
+  },
+  "import": "projet N-Class classification, capteur Generic avec 4 axes (32 points par axe) : un fichier par classe, en gardant les noms gauche, droite, haut, bas, pousser (le firmware reconnaît les classes par leur nom).",
+  "demo_signaux_par_s": 1,
+  "reconnaissance": {
+    "motif": "^@GESTE,(?P<classe>[^,]+),(?P<confiance>\\d+)",
+    "rejet": ["?"],
+    "demo_ligne": "@GESTE,{classe},{confiance},demo,regles={classe},trames=9",
+    "astuce": "firmware en APP_MODE 1 (NanoEdge) ou 2 (règles sans IA) : une ligne @GESTE par geste reconnu."
+  }
+}

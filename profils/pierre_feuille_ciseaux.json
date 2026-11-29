@@ -1,0 +1,23 @@
+{
+  "nom": "Pierre-Feuille-Ciseaux",
+  "classes": ["pierre", "feuille", "ciseaux"],
+  "longueur": 512,
+  "affichage": {"type": "grille", "taille": 8, "trames": 8, "min": 20, "miroir_gauche_droite": true, "miroir_haut_bas": false},
+  "valeur_max": 100,
+  "par_passe": 300,
+  "bauds": 115200,
+  "dossier": "../donnees/pierre_feuille_ciseaux",
+  "attente": "En attente",
+  "conseil": "pendant une passe, varie la hauteur (10–20 cm), la position, la rotation et la main. Fais 2–3 passes par classe, avec plusieurs personnes.",
+  "demo_signaux_par_s": 5,
+  "reconnaissance": {
+    "motif": "\\[direct\\]\\s+(?P<classe>\\w+)\\s+(?P<confiance>\\d+)%",
+    "rejet": [],
+    "demo_ligne": "  [direct] {classe} {confiance}%  ({probas})  (14 zones, 152 mm)",
+    "touches": {
+      "d": "affichage en direct",
+      " ": "jouer une manche"
+    },
+    "astuce": "firmware en APP_MODE 1 (jeu) ; envoyer « d » pour l'affichage en direct : la carte classe la main toutes les 0,3 s, hors manche."
+  }
+}

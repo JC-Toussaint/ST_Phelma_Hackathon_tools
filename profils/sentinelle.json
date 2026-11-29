@@ -1,0 +1,46 @@
+{
+  "nom": "Sentinelle",
+  "classes": ["normal", "anomalie"],
+  "longueur": 512,
+  "affichage": {"type": "grille", "taille": 8, "trames": 8, "proche": "petit", "fond": 100,
+                "mm_par_unite": 30, "ecart_min": 4, "miroir_gauche_droite": false, "miroir_haut_bas": false},
+  "valeur_max": 100,
+  "par_passe": 300,
+  "bauds": 115200,
+  "dossier": "../donnees/sentinelle",
+  "attente": "",
+  "conseil": {
+    "normal": "scène NORMALE, personne dans le champ : lance la passe puis sors du champ. Refais des passes avec la lumière allumée/éteinte, à d'autres heures, avec de petites variations acceptables (chaise un peu déplacée…) : ce qui n'est pas dans « normal » déclenchera une alarme.",
+    "anomalie": "scène ANORMALE : pendant la passe, provoque des changements variés : passe devant, retire/ajoute/déplace des objets, ouvre un tiroir ou une porte…"
+  },
+  "import": "projet N-Class classification : importer normal.csv et anomalie.csv, une classe par fichier, en gardant les noms normal et anomalie (le firmware cherche la classe « normal »).",
+  "demo_signaux_par_s": 2,
+  "reconnaissance": {
+    "regles": [
+      {
+        "motif": "!!! ALARME.*?(?:proba normal|similarite)\\s+(?P<confiance>\\d+)%",
+        "classe": "anomalie",
+        "complement": true
+      },
+      {
+        "motif": "(?:proba normal|similarite)\\s+(?P<confiance>\\d+)%.*ALARME",
+        "classe": "anomalie",
+        "complement": true
+      },
+      {
+        "motif": "(?:proba normal|similarite)\\s+(?P<confiance>\\d+)%",
+        "classe": "normal"
+      }
+    ],
+    "rejet": [],
+    "demo_ligne": {
+      "normal": "  proba normal  {p_normal}% [####################]",
+      "anomalie": "  proba normal  {p_normal}% [####----------------]  ALARME"
+    },
+    "touches": {
+      "v": "proba en continu",
+      "c": "carte des changements"
+    },
+    "astuce": "firmware en APP_MODE 1 ; envoyer « v » pour que la carte affiche en continu la probabilité de la classe normal (la confiance d'une anomalie vaut 100 − cette probabilité)."
+  }
+}
