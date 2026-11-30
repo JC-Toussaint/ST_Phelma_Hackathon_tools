@@ -21,6 +21,6 @@
     "motif": "^@GESTE,(?P<classe>[^,]+),(?P<confiance>\\d+)",
     "rejet": ["?"],
     "demo_ligne": "@GESTE,{classe},{confiance},demo,regles={classe},trames=9",
-    "astuce": "firmware en APP_MODE 1 (NanoEdge) ou 2 (règles sans IA) : une ligne @GESTE par geste reconnu."
+    "astuce": "firmware en APP_MODE 1 (NanoEdge) : une ligne @GESTE par geste reconnu ; regles= donne l'avis des règles, pour comparaison."
   }
 }
