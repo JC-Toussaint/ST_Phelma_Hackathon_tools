@@ -166,8 +166,19 @@ Exemple, la Sentinelle (valeur = 100 × distance / 3000 mm, 100 = pas de cible, 
 | `proche` | *trajectoire* : sens du 3e axe (distance), affiché par la couleur, clair = proche. `"petit"` : une petite valeur est proche (distance) ; `"grand"` : une grande valeur est proche | `"petit"` |
 | `miroir_gauche_droite`, `miroir_haut_bas` | *trajectoire* : miroirs d'affichage, comme pour la grille (voir ci-dessous) | `false` |
 
-Le 4e axe d'une trajectoire (taille) dessine des cercles le long du chemin, plus grands quand la valeur
-est grande. Exemple, les Gestes (x, y, distance et surface de la main, de 0 à 100, sur 32 instants) :
+**Lire une trajectoire.** La grille montre le chemin de l'objet pendant le signal :
+
+- **cercle blanc épais** : la position au premier instant ; **flèche blanche** : la position au dernier ;
+- **couleur du trait** : le 3e axe (distance). Chaque segment prend la couleur de son point de départ, du
+  sombre (loin) au clair (proche) : violet foncé, bleu, bleu-vert, vert, jaune. Le sens de l'axe se règle
+  avec `proche` ;
+- **cercles fins** : le 4e axe (taille), un cercle tous les 4 instants (8 pour 32 instants), d'autant plus
+  grand que la valeur est grande, de la même couleur que le trait à cet endroit ;
+- avec 2 axes seulement (x, y), le trait est bleu uni et il n'y a pas de cercles ; avec 3 axes, pas de
+  cercles ;
+- sous la grille, les courbes de tous les axes dans le temps, avec la même légende.
+
+Exemple, les Gestes (x, y, distance et surface de la main, de 0 à 100, sur 32 instants) :
 
 ```json
 "affichage": {"type": "trajectoire", "taille": 8, "axes": ["x", "y", "distance", "surface"],
