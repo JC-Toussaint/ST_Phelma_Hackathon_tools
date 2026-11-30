@@ -1,7 +1,7 @@
 # ST_Phelma_Hackathon_tools : l'outil NanoEdge AI du hackathon ST × Phelma
 
-Un seul programme Python pour tous les projets du dépôt
-[ST_Phelma_Hackathon](https://github.com/JC-Toussaint/ST_Phelma_Hackathon) (carte NUCLEO-L476RG et
+Un seul programme Python pour les gabarits et les parcours du dépôt
+[ST_Phelma_Hackathon_etudiants](https://github.com/JC-Toussaint/ST_Phelma_Hackathon_etudiants) (carte NUCLEO-L476RG et
 NanoEdge AI), et pour les vôtres :
 
 - **Collecte** : la carte, en mode collecte, envoie une ligne CSV par signal ; l'outil les range dans
@@ -86,8 +86,8 @@ vraies données.
 | `profils/baguette.json` | Baguette magique | X-NUCLEO-IKS01A2 ou IKS01A3 | `GESTE cercle 95%   (…)` |
 | `profils/table.json` | La table qui écoute | X-NUCLEO-IKS01A3 | `TAPE zone3 95%   (…)` |
 
-La partie collecte de ces profils est celle des projets (`<projet>/tools/profil_collecte.json` dans
-ST_Phelma_Hackathon) ; seul le dossier des CSV change.
+La partie collecte de ces profils est celle des parcours (`exemples/<parcours>/profil_collecte.json` des
+gabarits, dans ST_Phelma_Hackathon_etudiants) ; seul le dossier des CSV change.
 
 ## Le profil
 
