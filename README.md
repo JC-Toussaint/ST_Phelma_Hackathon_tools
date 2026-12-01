@@ -146,12 +146,12 @@ Exemple : la partie collecte du profil de Pierre-Feuille-Ciseaux (`profils/pierr
 | `ecart_min` | ajoute **Mémoriser la référence** (R) et la vue **Écarts** (E) : zones qui ont changé de plus de `ecart_min` unités par rapport à la scène mémorisée, `+` rouge plus proche (apparu), `−` bleu plus loin (disparu). Calculé sur la trame moyenne du signal | aucun |
 | `miroir_gauche_droite`, `miroir_haut_bas` | miroirs d'affichage, voir ci-dessous | `false` |
 
-Exemple, la Sentinelle (valeur = 100 × distance / 3000 mm, 100 = pas de cible, changement à partir de
+Exemple, la Sentinelle (valeur = 100 × distance / 2000 mm, 100 = pas de cible, changement à partir de
 120 mm comme dans le firmware) :
 
 ```json
 "affichage": {"type": "grille", "taille": 8, "trames": 8, "proche": "petit", "fond": 100,
-              "mm_par_unite": 30, "ecart_min": 4}
+              "mm_par_unite": 20, "ecart_min": 6}
 ```
 
 **Options des courbes et de la trajectoire :**

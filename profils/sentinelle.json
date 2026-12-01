@@ -3,7 +3,7 @@
   "classes": ["normal", "anomalie"],
   "longueur": 512,
   "affichage": {"type": "grille", "taille": 8, "trames": 8, "proche": "petit", "fond": 100,
-                "mm_par_unite": 30, "ecart_min": 4, "miroir_gauche_droite": false, "miroir_haut_bas": false},
+                "mm_par_unite": 20, "ecart_min": 6, "miroir_gauche_droite": false, "miroir_haut_bas": false},
   "valeur_max": 100,
   "par_passe": 300,
   "bauds": 115200,
